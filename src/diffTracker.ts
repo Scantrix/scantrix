@@ -48,11 +48,14 @@ export type SnapshotMeta = {
 
 /**
  * Load a previous findings.json as the diff baseline.
+ * The report writes `{ repoName, findings }`; snapshots hold a plain array.
  */
 export async function loadBaseline(baselinePath: string): Promise<Finding[]> {
   try {
     const raw = await fs.readFile(baselinePath, "utf8");
-    return JSON.parse(raw) as Finding[];
+    const parsed = JSON.parse(raw);
+    const findings = Array.isArray(parsed) ? parsed : parsed?.findings;
+    return Array.isArray(findings) ? (findings as Finding[]) : [];
   } catch {
     return [];
   }

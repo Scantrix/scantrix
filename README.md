@@ -104,7 +104,7 @@ Every scan produces an **overall risk grade (A through F)** alongside severity-b
 |--------|------|-------------|
 | Markdown | `audit_summary.md` | Primary report with executive-grade findings and hotspots |
 | HTML | `audit_summary.html` | Styled report for browser viewing |
-| JSON | `findings.json` | Machine-readable findings array |
+| JSON | `findings.json` | Machine-readable repo name and findings array |
 | SARIF | `audit.sarif` | Native GitHub Code Scanning and Azure DevOps support — findings appear directly in the Security tab |
 | Email | `audit_email.html` | Email-ready HTML summary |
 

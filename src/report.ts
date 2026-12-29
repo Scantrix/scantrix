@@ -1876,6 +1876,11 @@ export async function writeReportArtifacts(outDir: string, results: ScanResults,
   );
 
   const repoName = results.repoDisplayName ?? (results.repoPath.split(/[/\\]/).pop() || "unknown");
+  // Read the baseline first: it may be the findings.json about to be overwritten
+  const baseline = options?.baselinePath
+    ? await loadBaseline(options.baselinePath)
+    : undefined;
+
   await fs.writeFile(
     path.join(outDir, "findings.json"),
     JSON.stringify({ repoName, findings: findingsSorted }, null, 2),
@@ -1904,25 +1909,22 @@ export async function writeReportArtifacts(outDir: string, results: ScanResults,
   }
 
   // ── Diff report ───────────────────────────────────────────────────
-  if (options?.baselinePath) {
-    const baseline = await loadBaseline(options.baselinePath);
-    if (baseline) {
-      const diff = computeDiff(baseline, findingsSorted, {
-        baselineInventory: options.baselineMeta,
-        currentInventory: results.inventory,
-      });
-      const diffMd = formatDiffMarkdown(diff);
-      await fs.writeFile(
-        path.join(outDir, "audit_diff.md"),
-        diffMd,
-        "utf8"
-      );
-      await fs.writeFile(
-        path.join(outDir, "audit_diff.json"),
-        JSON.stringify(diff, null, 2),
-        "utf8"
-      );
-    }
+  if (baseline) {
+    const diff = computeDiff(baseline, findingsSorted, {
+      baselineInventory: options?.baselineMeta,
+      currentInventory: results.inventory,
+    });
+    const diffMd = formatDiffMarkdown(diff);
+    await fs.writeFile(
+      path.join(outDir, "audit_diff.md"),
+      diffMd,
+      "utf8"
+    );
+    await fs.writeFile(
+      path.join(outDir, "audit_diff.json"),
+      JSON.stringify(diff, null, 2),
+      "utf8"
+    );
   }
 }
 
