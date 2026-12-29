@@ -120,7 +120,8 @@ runs:
             return;
           }
 
-          const findings = JSON.parse(fs.readFileSync(findingsFile, 'utf8'));
+          const report = JSON.parse(fs.readFileSync(findingsFile, 'utf8'));
+          const findings = Array.isArray(report) ? report : report.findings;
           const high = findings.filter(f => f.severity === 'high').length;
           const medium = findings.filter(f => f.severity === 'medium').length;
           const low = findings.filter(f => f.severity === 'low').length;

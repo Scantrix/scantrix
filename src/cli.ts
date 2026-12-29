@@ -112,6 +112,9 @@ try {
     (results.inventory.seleniumTestFiles ?? 0);
   results.findings = applyEscalation(results.findings, effectiveTestFiles);
 
+  // Read the baseline before the report can overwrite it
+  const baseline = resolvedBaseline ? await loadBaseline(resolvedBaseline) : [];
+
   await writeReportArtifacts(outDir, results, {
     baselinePath: resolvedBaseline,
     baselineMeta,
@@ -130,7 +133,6 @@ try {
 
   // ── Console diff summary ───────────────────────────────────────────
   if (resolvedBaseline) {
-    const baseline = await loadBaseline(resolvedBaseline);
     if (baseline.length > 0) {
       const diff = computeDiff(baseline, results.findings, {
         baselineInventory: baselineMeta,
