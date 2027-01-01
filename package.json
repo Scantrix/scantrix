@@ -39,7 +39,7 @@
   "type": "commonjs",
   "dependencies": {
     "fast-glob": "^3.3.3",
-    "markdown-it": "^14.4.1",
+    "markdown-it": "^15.2.2",
     "minimist": "^1.2.8",
     "typescript": "^5.9.3"
   },
